@@ -1,0 +1,57 @@
+// Power BI Desktop -> 获取数据 -> 空白查询 -> 高级编辑器
+// 将每个 query 分别新建为对应名称，路径已按当前项目位置写好。
+
+let
+    Source = Csv.Document(File.Contents("D:\Work\projects\Bank-hr-system\analysis-output\employees.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{{"employee_id", type text}, {"name", type text}, {"department", type text}, {"position", type text}, {"hire_date", type date}, {"status", Int64.Type}})
+in
+    ChangedTypes
+
+// Query name: employees
+
+let
+    Source = Csv.Document(File.Contents("D:\Work\projects\Bank-hr-system\analysis-output\attendance.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{{"employee_id", type text}, {"department", type text}, {"month", type text}, {"attendance_date", type date}, {"attendance_status", type text}})
+in
+    ChangedTypes
+
+// Query name: attendance
+
+let
+    Source = Csv.Document(File.Contents("D:\Work\projects\Bank-hr-system\analysis-output\performance.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{{"employee_id", type text}, {"department", type text}, {"position", type text}, {"record_month", type text}, {"kpi_score", Int64.Type}, {"sales_amount", type number}, {"complaint_count", Int64.Type}})
+in
+    ChangedTypes
+
+// Query name: performance
+
+let
+    Source = Csv.Document(File.Contents("D:\Work\projects\Bank-hr-system\analysis-output\training.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{{"employee_id", type text}, {"department", type text}, {"training_name", type text}, {"training_date", type date}, {"training_score", Int64.Type}, {"training_type", type text}, {"kpi_delta", type number}})
+in
+    ChangedTypes
+
+// Query name: training
+
+let
+    Source = Csv.Document(File.Contents("D:\Work\projects\Bank-hr-system\analysis-output\absence_alerts.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{{"employee_id", type text}, {"department", type text}, {"start_date", type date}, {"end_date", type date}, {"alert_type", type text}})
+in
+    ChangedTypes
+
+// Query name: absence_alerts
+
+let
+    Source = Csv.Document(File.Contents("D:\Work\projects\Bank-hr-system\analysis-output\collaboration_pagerank.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{{"employee_id", type text}, {"name", type text}, {"department", type text}, {"pagerank", type number}})
+in
+    ChangedTypes
+
+// Query name: collaboration_pagerank
+

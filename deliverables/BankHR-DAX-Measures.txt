@@ -1,0 +1,30 @@
+员工总数 = DISTINCTCOUNT(employees[employee_id])
+
+在职员工数 = CALCULATE(DISTINCTCOUNT(employees[employee_id]), employees[status] = 1)
+
+离职员工数 = CALCULATE(DISTINCTCOUNT(employees[employee_id]), employees[status] = 0)
+
+平均KPI = AVERAGE(performance[kpi_score])
+
+销售额合计 = SUM(performance[sales_amount])
+
+投诉次数 = SUM(performance[complaint_count])
+
+培训平均分 = AVERAGE(training[training_score])
+
+培训平均提升 = AVERAGE(training[kpi_delta])
+
+连续缺勤预警数 = COUNTROWS(absence_alerts)
+
+出勤记录数 = CALCULATE(COUNTROWS(attendance), attendance[attendance_status] IN {"出勤", "出差"})
+
+迟到记录数 = CALCULATE(COUNTROWS(attendance), attendance[attendance_status] = "迟到")
+
+缺勤记录数 = CALCULATE(COUNTROWS(attendance), attendance[attendance_status] = "缺勤")
+
+出勤率 = DIVIDE([出勤记录数], COUNTROWS(attendance))
+
+迟到率 = DIVIDE([迟到记录数], COUNTROWS(attendance))
+
+缺勤率 = DIVIDE([缺勤记录数], COUNTROWS(attendance))
+

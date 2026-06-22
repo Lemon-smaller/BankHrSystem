@@ -1,0 +1,100 @@
+version: "3.8"
+
+services:
+  library-mysql:
+    image: mysql:8.0.33
+    container_name: library-mysql
+    restart: unless-stopped
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: bank_hr
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    mem_limit: 512m
+    cpus: 0.5
+
+  library-redis:
+    image: redis:7.0
+    container_name: library-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass redis123
+    mem_limit: 256m
+    cpus: 0.3
+
+  library-zookeeper:
+    image: wurstmeister/zookeeper:3.4.6
+    container_name: library-zookeeper
+    restart: unless-stopped
+    ports:
+      - "2181:2181"
+    mem_limit: 256m
+    cpus: 0.2
+
+  library-kafka:
+    image: wurstmeister/kafka:2.13-2.8.1
+    container_name: library-kafka
+    restart: unless-stopped
+    ports:
+      - "9092:9092"
+    depends_on:
+      - library-zookeeper
+    environment:
+      KAFKA_ZOOKEEPER_CONNECT: library-zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://library-kafka:9092
+      KAFKA_CREATE_TOPICS: "bank_hr:1:1,attendance_raw:1:1"
+      KAFKA_BROKER_ID: 1
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    mem_limit: 512m
+    cpus: 0.5
+
+  bank-hr-backend:
+    build: ./backend
+    image: bank-hr-backend:1.0
+    container_name: bank-hr-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - library-mysql
+      - library-redis
+      - library-kafka
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      TZ: Asia/Shanghai
+    mem_limit: 512m
+    cpus: 0.5
+
+  bank-hr-admin:
+    build: ./admin-web
+    image: bank-hr-admin:1.0
+    container_name: bank-hr-admin
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    mem_limit: 128m
+    cpus: 0.3
+
+  library-nginx:
+    image: nginx:1.25
+    container_name: library-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - bank-hr-backend
+      - bank-hr-admin
+    mem_limit: 128m
+    cpus: 0.2

@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="panel">
+    <view class="row">
+      <view>
+        <view class="title">考勤记录</view>
+        <view class="subtitle">按月份查看签到、签退和状态</view>
+      </view>
+      <picker mode="date" fields="month" value="{{month}}" bindchange="onMonthChange">
+        <view class="tag">{{month}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="title">本月工时</view>
+    <view wx:for="{{workHours}}" wx:key="date" class="list-item">
+      <view class="row">
+        <text>{{item.date}}</text>
+        <text class="tag">{{item.status}}</text>
+      </view>
+      <view class="subtitle">工时：{{item.hours}} 小时</view>
+    </view>
+    <view wx:if="{{!workHours.length}}" class="empty">暂无工时数据</view>
+  </view>
+
+  <view class="panel">
+    <view class="title">考勤明细</view>
+    <view wx:for="{{records}}" wx:key="id" class="list-item">
+      <view class="row">
+        <text>{{item.attendanceDate}}</text>
+        <text class="tag">{{item.status}}</text>
+      </view>
+      <view class="subtitle">签到：{{item.checkInTime || '--'}}</view>
+      <view class="subtitle">签退：{{item.checkOutTime || '--'}}</view>
+      <view wx:if="{{item.leaveReason}}" class="subtitle">请假：{{item.leaveType}} · {{item.leaveReason}}</view>
+    </view>
+    <view wx:if="{{!records.length}}" class="empty">暂无考勤记录</view>
+  </view>
+</view>

@@ -1,0 +1,84 @@
+.training-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(7, 27, 58, 0.82), rgba(31, 122, 255, 0.58));
+}
+
+.training-hero .title,
+.training-hero .subtitle {
+  color: #ffffff;
+}
+
+.training-total {
+  width: 116rpx;
+  height: 116rpx;
+  padding-top: 18rpx;
+  box-sizing: border-box;
+  color: #155bd5;
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 24rpx;
+  text-align: center;
+  box-shadow: 0 16rpx 34rpx rgba(7, 67, 158, 0.18);
+}
+
+.training-total text {
+  display: block;
+}
+
+.training-total text:first-child {
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.training-total text:last-child {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+}
+
+.training-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.training-card {
+  padding: 28rpx;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1rpx solid rgba(255, 255, 255, 0.78);
+  border-radius: 18rpx;
+  box-shadow: 0 18rpx 46rpx rgba(16, 83, 172, 0.12);
+  -webkit-backdrop-filter: blur(28rpx);
+  backdrop-filter: blur(28rpx);
+}
+
+.course-name {
+  max-width: 460rpx;
+  color: #071b3a;
+  font-size: 31rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.score-badge {
+  min-width: 92rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  color: #ffffff;
+  background: linear-gradient(135deg, #155bd5, #4aa3ff);
+  border-radius: 18rpx;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 800;
+  box-shadow: 0 12rpx 28rpx rgba(31, 122, 255, 0.22);
+}
+
+.course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  color: #155bd5;
+  font-weight: 700;
+}

@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="panel">
+    <view class="title">请假申请</view>
+    <view class="subtitle">开始日期必须早于或等于结束日期</view>
+    <view class="form-row">
+      <text>开始日期</text>
+      <picker mode="date" value="{{form.startDate}}" bindchange="onStartDate">
+        <view>{{form.startDate}}</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text>结束日期</text>
+      <picker mode="date" value="{{form.endDate}}" bindchange="onEndDate">
+        <view>{{form.endDate}}</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text>请假类型</text>
+      <picker range="{{types}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view>{{form.leaveType}}</view>
+      </picker>
+    </view>
+    <textarea value="{{form.leaveReason}}" placeholder="请输入请假原因" bindinput="onReasonInput" />
+    <button class="primary-button" bindtap="submit">提交申请</button>
+  </view>
+
+  <view class="panel">
+    <view class="title">我的请假</view>
+    <view wx:for="{{leaves}}" wx:key="id" class="list-item">
+      <view class="row">
+        <text>{{item.attendanceDate}}</text>
+        <text class="tag">{{statusText[item.leaveStatus]}}</text>
+      </view>
+      <view class="subtitle">{{item.leaveType}} · {{item.leaveReason}}</view>
+    </view>
+    <view wx:if="{{!leaves.length}}" class="empty">暂无请假记录</view>
+  </view>
+</view>

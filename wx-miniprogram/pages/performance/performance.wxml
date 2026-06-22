@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="panel">
+    <view class="title">个人绩效</view>
+    <view class="subtitle">近 6 个月 KPI 与销售表现</view>
+  </view>
+
+  <view class="panel">
+    <view class="score-wrap">
+      <view>
+        <view class="muted">最新 KPI</view>
+        <view class="score">{{latest.kpiScore || '--'}}</view>
+      </view>
+      <view>
+        <view class="muted">销售额</view>
+        <view class="score">{{latest.salesAmount || 0}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="title">绩效趋势</view>
+    <view wx:for="{{records}}" wx:key="id" class="list-item">
+      <view class="row">
+        <text>{{item.recordMonth}}</text>
+        <text class="tag">{{item.kpiScore}} 分</text>
+      </view>
+      <view class="bar">
+        <view style="width: {{item.kpiScore}}%;"></view>
+      </view>
+      <view class="subtitle">销售额 {{item.salesAmount}} 万元 · 投诉 {{item.complaintCount}} 次</view>
+    </view>
+    <view wx:if="{{!records.length}}" class="empty">暂无绩效记录</view>
+  </view>
+</view>

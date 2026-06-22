@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/attendance/attendance",
+    "pages/leave/leave",
+    "pages/performance/performance",
+    "pages/training/training",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "银行员工端",
+    "navigationBarBackgroundColor": "#213547",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#eef3f8"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于判断是否在允许的考勤签到范围内"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "tabBar": {
+    "custom": true,
+    "color": "#637083",
+    "selectedColor": "#2c7be5",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/attendance/attendance",
+        "text": "考勤"
+      },
+      {
+        "pagePath": "pages/leave/leave",
+        "text": "请假"
+      },
+      {
+        "pagePath": "pages/performance/performance",
+        "text": "绩效"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

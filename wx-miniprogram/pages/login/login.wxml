@@ -1,0 +1,35 @@
+<view class="login-page">
+  <view class="login-hero">
+    <view class="hero-badge">Bank HR</view>
+    <view class="hero-title">员工登录</view>
+    <view class="hero-subtitle">使用员工号和密码进入考勤、请假、绩效与培训工作台</view>
+  </view>
+
+  <view class="login-panel">
+    <view class="panel-title">欢迎回来</view>
+    <view class="panel-subtitle">默认初始密码为 123456</view>
+
+    <view class="field">
+      <view class="field-label">员工号</view>
+      <input
+        class="field-input"
+        value="{{form.employeeId}}"
+        placeholder="例如 E0002"
+        bindinput="onEmployeeInput"
+      />
+    </view>
+
+    <view class="field">
+      <view class="field-label">密码</view>
+      <input
+        class="field-input"
+        password
+        value="{{form.password}}"
+        placeholder="请输入密码"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <button class="login-button" loading="{{submitting}}" bindtap="submit">登录</button>
+  </view>
+</view>

@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="panel profile-hero">
+    <view class="profile-card">
+      <view class="avatar">{{avatarText}}</view>
+      <view>
+        <view class="title">{{profile.name || '员工'}}</view>
+        <view class="subtitle">{{profile.employeeId || '-'}} · {{profile.department || '-'}}</view>
+      </view>
+    </view>
+    <view class="profile-status">{{profile.status === 1 ? '在职' : '离职'}}</view>
+  </view>
+
+  <view class="profile-grid">
+    <view class="info-card">
+      <text>岗位</text>
+      <text>{{profile.position || '-'}}</text>
+    </view>
+    <view class="info-card">
+      <text>入职日期</text>
+      <text>{{profile.hireDate || '-'}}</text>
+    </view>
+  </view>
+
+  <view class="panel action-panel">
+    <view class="action-row" bindtap="goTraining">
+      <view>
+        <view class="action-title">培训记录</view>
+        <view class="subtitle">查看课程与成绩</view>
+      </view>
+      <text>查看</text>
+    </view>
+    <view class="action-row danger" bindtap="logout">
+      <view>
+        <view class="action-title">退出登录</view>
+        <view class="subtitle">清除本地登录状态</view>
+      </view>
+      <text>退出</text>
+    </view>
+  </view>
+</view>
